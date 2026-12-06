@@ -111,7 +111,7 @@ Dengan ini, pemilik / manajer UMKM mitra menyatakan setuju atas rumusan kebutuha
 
 **Tanda Tangan Persetujuan Mitra**:                                                                                                                                                                                                                      
 
-*(Rezza Rahayu — Pemilik Rizky Laundry)*
+*(Rezza Rahayu — Pemilik Rizky Laundry)* [Tanda Tangan Digital](https://github.com/Farizhki/PBL-2026-RIZKI-LAUNDRY/blob/main/starter-pack/assets/tanda_tangan/Tanda%20tangan%20Mitra%20Rezza%20Rahayu%20.jpeg)
 
 ### **6\. Verifikasi Integritas AI (TPL-07) & Pengesahan**
 
