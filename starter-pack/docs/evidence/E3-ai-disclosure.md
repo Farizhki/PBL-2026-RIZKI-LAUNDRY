@@ -1,6 +1,6 @@
 # E3 — AI Usage Disclosure & Verification Note
 
-**Project**: Digital Problem Framing Mini Project — [Nama Unit Usaha]
+**Project**: Digital Problem Framing Mini Project — Rizky Laundry
 **Periode**: Minggu 1–16 | **Template**: TPL-07
 **Worksheet terkait**: WS15
 
