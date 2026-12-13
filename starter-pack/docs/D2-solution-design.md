@@ -1,6 +1,6 @@
 # D2 — System & Solution Design
 
-**Project**: Digital Problem Framing Mini Project — [Rezza Laundry]
+**Project**: Digital Problem Framing Mini Project — [Rizky Laundry]
 **Tim**: [Deva Nayla Maisya, Mutia Fatmawati, Farizhki, M. Faris Ilham, M. Zacky Alfattah] | **Tanggal**: [10/11/2026] | **Versi**: [v1.0]
 **Template**: TPL-02
 
