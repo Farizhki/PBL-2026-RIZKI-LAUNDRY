@@ -1,6 +1,6 @@
 # E5 — Meeting Log & Peer Assessment
 
-**Project**: Digital Problem Framing Mini Project — [Nama Unit Usaha]
+**Project**: Digital Problem Framing Mini Project — Rizky Laundry
 **Periode**: Minggu 1–16 | **Template**: TPL-09
 **Worksheet terkait**: WS01, WS13, WS16
 
@@ -17,7 +17,7 @@
 | 05/10/2026 | Fase 1 (Discover) | Survei Mitra Proyek (WS02) | "Rizky Laundry" resmi terpilih sebagai mitra target proyek. | Membuat draf pertanyaan wawancara (WS03). | Deva Nayla (Phase Lead 1) |
 | 07/10/2026 | Fase 2 (Frame) | Wawancara (1 & 2) dan observasi lapangan ke Rizky Laundry | Mendapat data alur transaksi *As-Is*, metrik waktu, dan rekaman audio wawancara. | Menyusun *Problem Brief* (D1) dan *Scope*. | Mutia Fatmawati (Phase Lead 2) |
 | 19/10/2026 | Fase 2 (Frame) | Penyusunan *Problem Statement* & *Scope* (WS04) | Fokus pada transaksi dan status bayar (stok & *payment gateway* *out-of-scope*). | Melanjutkan perumusan *User Story*. | Mutia Fatmawati (Phase Lead 2) |
-| 24/10/2026 | Fase 3 (Define) | Penyusunan 5 Pilar SI & Target Metrik (WS06) | Solusi akan dibangun menggunakan antarmuka *CLI Python/Spreadsheet*. | Konsultasi teknis CLI dengan mentor. | Deva Nayla (Phase Lead 3) |
+| 24/10/2026 | Fase 3 (Define) | Penyusunan 5 Pilar SI & Target Metrik (WS06) | Solusi akan dibangun menggunakan antarmuka *CLI Python* (penyimpanan JSON). | Konsultasi teknis CLI dengan mentor. | Deva Nayla (Phase Lead 3) |
 | 02/11/2026 | Fase 4 (Design) | Validasi user story & Pembahasan Teknis CLI (bersama Mentor) | Pembahasan penggunaan CLI dan validasi oleh mentor. | Melanjutkan *update Project Wall* & *Flowchart*. | Farizhki (Phase Lead 4) |
 | 03/11/2026 | Fase 4 (Design) | Pengerjaan lanjutan *Project Wall* | penyusunan progres visual tim pada papan diperbarui. | Mendesain *User Story* dan antar muka. | Farizhki (Phase Lead 4) |
 | 10/11/2026 | Fase 3 & 4 | Validasi *User Story* (WS05) dan Perancangan PPT & *Flowchart* (D2) | *User story* sukses divalidasi mitra; kerangka sistem disetujui. | Melengkapi draf *pseudocode* sistem. | Deva Nayla (PL 3) & Farizhki (PL 4) |
