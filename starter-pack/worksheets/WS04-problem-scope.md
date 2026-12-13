@@ -47,7 +47,7 @@ Untuk mencegah terjadinya pembengkakan fitur (_Scope Creep_) yang membahayakan p
 +-----------------------------------------------------------------------------+
 | [ IN-SCOPE: Fitur yang Akan Dibangun ]                                      |
 | 1. Pencatatan transaksi pelanggan (dilengkapi kalkulator hitung otomatis).  |
-| 2. Pencatatan dan pembaruan status pembayaran (lunas, belum lunas, DP).    |
+| 2. Pencatatan dan pembaruan status pembayaran (lunas, belum lunas).         |
 | 3. Pencarian data transaksi berdasarkan nama atau nomor telepon.            |
 | 4. Pencetakan ringkasan rekapitulasi transaksi mingguan untuk pemilik.      |
 +-----------------------------------------------------------------------------+
