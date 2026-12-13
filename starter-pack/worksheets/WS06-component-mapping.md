@@ -39,10 +39,10 @@ Keterkaitan Deliverable: **Bahan Utama Deliverable D1 Final (TPL-01) & D2 Draf (
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│                    PETA 5 PILAR SISTEM INFORMASI O'BRIEN                    │
+│                    PETA 5 PILAR SISTEM INFORMASI O'BRIEN                     │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ 1. PEOPLE RESOURCES (Pengguna & Spesialis)                                   │
-│ • Pengguna Akhir (End User):                                                │
+│ • Pengguna Akhir (End User):                                                 │
 │   Pemilik Rizky Laundry (Rezza Rahayu) sebagai kasir dan operator harian     │
 │   yang melayani pelanggan, menginput data transaksi pesanan, mengecek status │
 │   pembayaran saat pengambilan pakaian, dan memantau rekapitulasi pendapatan. │
@@ -55,7 +55,7 @@ Keterkaitan Deliverable: **Bahan Utama Deliverable D1 Final (TPL-01) & D2 Draf (
 │   - Laptop untuk input data transaksi                                        │
 │   - Timbangan cucian manual/digital untuk menimbang berat pakaian pelanggan  │
 │ • Perangkat Fisik Output:                                                    │
-│   - Layar monitor laptop untuk menampilkan antarmuka data transaksi,     │
+│   - Layar monitor laptop untuk menampilkan antarmuka data transaksi,         │
 │     total tagihan, status pembayaran, dan ringkasan rekapitulasi             │
 │   - Smartphone pemilik untuk konfirmasi status cucian selesai via WhatsApp   │
 ├──────────────────────────────────────────────────────────────────────────────┤
