@@ -1,4 +1,4 @@
-w# **WORKBOOK: LEMBAR KERJA MAHASISWA WS06**
+# **WORKBOOK: LEMBAR KERJA MAHASISWA WS06**
 
 ## **Success Metrics (BPI/DMAIC) & Pemetaan Komponen SI Awal**
 
@@ -32,17 +32,17 @@ Keterkaitan Deliverable: **Bahan Utama Deliverable D1 Final (TPL-01) & D2 Draf (
 | :--- | :--- | :--- | :--- | :--- |
 | **Efisiensi (Waktu)** | Durasi pelayanan transaksi input pesanan per pelanggan | 120 detik (2 menit) / transaksi | **< 70 detik / transaksi** | Stopwatch sampel 10 transaksi input pesanan |
 | **Efisiensi (Waktu)** | Durasi pencarian data transaksi & status pelanggan | 30–60 detik / pencarian manual di buku besar | **< 10 detik / pencarian** | Uji coba pencarian data berdasarkan nama atau nomor telepon |
-| **Efektivitas (Kelengkapan informasi)** | Kelengkapan rekapitulasi transaksi  | Pencatatan transaksi dilakukan secara manual melalui nota dan buku besar, sedangkan rekapitulasi transaksi belum dilakukan secara rutin | **Seluruh transaksi yang dicatat dapat dirangkum otomatis berdasarkan periode dan status pembayaran** | Membandingkan data transaksi pada Spreadsheet Transaksi dengan hasil rekapitulasi |
+| **Efektivitas (Kelengkapan informasi)** | Kelengkapan rekapitulasi transaksi  | Pencatatan transaksi dilakukan secara manual melalui nota dan buku besar, sedangkan rekapitulasi transaksi belum dilakukan secara rutin | **Seluruh transaksi yang dicatat dapat dirangkum otomatis berdasarkan periode dan status pembayaran** | Membandingkan data transaksi pada file JSON transaksi dengan hasil rekapitulasi di CLI Python |
 | **Efektivitas (Kualitas & Akurasi)** | Frekuensi kesalahan hitung nota & selisih tagihan | 1–2 kali / bulan (kesalahan hitung manual) | **0 kali / bulan (Akurasi 100%)** | Audit verifikasi kesesuaian tarif dan kalkulasi otomatis sistem |
 
 ### **4\. Workspace B: Pemetaan Arsitektur 5 Pilar SI Solusi Awal**
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│                    PETA 5 PILAR SISTEM INFORMASI O'BRIEN                    │
+│                    PETA 5 PILAR SISTEM INFORMASI O'BRIEN                     │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ 1. PEOPLE RESOURCES (Pengguna & Spesialis)                                   │
-│ • Pengguna Akhir (End User):                                                │
+│ • Pengguna Akhir (End User):                                                 │
 │   Pemilik Rizky Laundry (Rezza Rahayu) sebagai kasir dan operator harian     │
 │   yang melayani pelanggan, menginput data transaksi pesanan, mengecek status │
 │   pembayaran saat pengambilan pakaian, dan memantau rekapitulasi pendapatan. │
@@ -55,15 +55,15 @@ Keterkaitan Deliverable: **Bahan Utama Deliverable D1 Final (TPL-01) & D2 Draf (
 │   - Laptop untuk input data transaksi                                        │
 │   - Timbangan cucian manual/digital untuk menimbang berat pakaian pelanggan  │
 │ • Perangkat Fisik Output:                                                    │
-│   - Layar monitor laptop untuk menampilkan antarmuka data transaksi,     │
+│   - Layar monitor laptop untuk menampilkan antarmuka data transaksi,         │
 │     total tagihan, status pembayaran, dan ringkasan rekapitulasi             │
 │   - Smartphone pemilik untuk konfirmasi status cucian selesai via WhatsApp   │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ 3. SOFTWARE RESOURCES (Aplikasi & Prosedur Operasional)                      │
 │ • Aplikasi Program:                                                          │
 │   - Program aplikasi pencatatan transaksi terstruktur (berbasis antarmuka    │
-│     CLI Python / Spreadsheet) dengan fitur kalkulasi otomatis, pencarian     │
-│     data pelanggan, dan rekapitulasi periode                                 │
+│     CLI Python dengan penyimpanan JSON) dengan fitur kalkulasi otomatis,     │
+│     pencarian data pelanggan, dan rekapitulasi periode                       │
 │ • Prosedur Pengguna (SOP):                                                   │
 │   1. Penerimaan pakaian kotor dari pelanggan                                 │
 │   2. Penimbangan berat pakaian dan penentuan paket layanan                   │
@@ -75,7 +75,7 @@ Keterkaitan Deliverable: **Bahan Utama Deliverable D1 Final (TPL-01) & D2 Draf (
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ 4. DATA RESOURCES (Struktur Data & Basis Data)                               │
 │ • Data Transaksi:                                                            │
-│   Berkas data transaksi terstruktur (Spreadsheet) dengan field:              │
+│   Berkas data transaksi terstruktur (JSON) dengan field:                     │
 │   - ID/Waktu Transaksi (Timestamp)                                           │
 │   - Nama Pelanggan (String)                                                  │
 │   - Nomor Telepon / WhatsApp (String)                                        │
@@ -83,7 +83,7 @@ Keterkaitan Deliverable: **Bahan Utama Deliverable D1 Final (TPL-01) & D2 Draf (
 │   - Berat Cucian (Float, dalam Kg) atau Jumlah Satuan Sprei/Selimut (Pcs)    │
 │   - Total Tagihan Biaya (Integer / Currency)                                 │
 │   - Metode Pembayaran (Tunai / QRIS GoPay Merchant)                          │
-│   - Status Pembayaran (Lunas / Belum Lunas / DP)                             │
+│   - Status Pembayaran (Lunas / Belum Lunas)                                  │
 │ • Data Produk / Layanan & Tarif:                                             │
 │   Daftar katalog tarif layanan laundry:                                      │
 │   - Paket Express (1 hari): Rp8.000 / kg                                     │
