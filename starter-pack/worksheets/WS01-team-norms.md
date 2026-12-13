@@ -32,7 +32,7 @@ Learning Moment: **Discover (Minggu 1)**
 - **Kelas / Paralel**: A
 - **Objek Studi Terpilih**: Rizky Laundry
 - **Bidang Usaha**: Laundry
-- **Lokasi Mitra**: Jl. Tegal Mulyo No.RT05 RW06, Tamanan, Kec. Banguntapan, Kab. Bantul, Daerah Istimewa Yogyakarta 55191
+- **Lokasi Mitra**: Jl. Kalimo sodo RT05/RW06, Tamanan, Kec. Banguntapan, Kab. Bantul, Daerah Istimewa Yogyakarta 55191
 - **Narahubung / Pemilik**: Rezza Rahayu (082317480455)
 
 ### **2\. Alokasi Kepemimpinan Bergilir (Rotating Phase Lead)**
@@ -108,7 +108,7 @@ Saya khawatir proyek tidak selesai tepat waktu. Saya akan mengatasinya dengan me
 
 ## **Checklist Kelulusan WS01**
 
-- [x] Tim terbentuk beranggotakan 3–4 mahasiswa.
+- [x] Tim terbentuk beranggotakan 5 mahasiswa.
 - [x] Objek studi terpilih dari daftar aman yang disetujui dosen.
 - [x] Rotasi _Phase Lead_ untuk 8 fase _Learning Spine_ telah ditetapkan secara adil.
 - [x] Norma tim (minimal 5 poin) disepakati dan ditandatangani oleh seluruh anggota.
