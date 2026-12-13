@@ -28,24 +28,24 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
 | ------------------------------------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | **1\. Process Layer** _(Alur Kerja To-Be)_       | Alur registrasi pesanan kasir, kalkulasi otomatis tagihan laundry, pencarian nota pelanggan, dan pembaruan status pembayaran/pengambilan. | Menggantikan pencatatan buku kertas manual menjadi alur digital terstruktur yang memangkas waktu pelayanan kasir saat peak hours.   |                           |
 | **2\. Data Layer** _(Struktur Data Logis)_       | Entitas Data: Tabel Pelanggan, Tabel Layanan/Tarif, dan Tabel Transaksi Laundry | Entitas data: Berisi atribut wajib: ID Transaksi, Nama, No. Telp, Jenis Paket, Berat (Kg)/Pcs, Total Tagihan, Status Bayar, & Waktu Masuk..    |                           |
-| **3\. Application Layer** _(Modul Program)_      | Modul Input Pesanan & Hitung Otomatis, Modul Pencarian Transaksi, dan Modul Update Status Pembayaran. | Modul Utama: Antarmuka berbasis Python/Spreadsheet GUI sederhana untuk memvalidasi input, menghitung tagihan, dan mengubah status bayar.Login, Input Transaksi, Hitung Total/Diskon, & Rekap. |                           |
-| **4\. Infrastructure Layer** _(Perangkat Fisik)_ | Hardware: Laptop/PC Kasir / Tablet Android; Connectivity: Internet Wi-Fi/4G; OS: Windows/Android. | Hardware: Menggunakan perangkat laptop/tablet kasir toko yang terhubung ke koneksi internet lokal untuk sinkronisasi lembar data.   |
+| **3\. Application Layer** _(Modul Program)_      | Modul Input Pesanan & Hitung Otomatis, Modul Pencarian Transaksi, Modul Update Status Pembayaran, dan Modul Rekapitulasi Periode. | Modul Utama: Antarmuka berbasis CLI Python sederhana untuk memvalidasi input, menghitung tagihan, mencari transaksi, mengubah status bayar, dan menampilkan rekapitulasi. |                           |
+| **4\. Infrastructure Layer** _(Perangkat Fisik)_ | Hardware: Laptop/PC Kasir; Connectivity: Internet Seluler 4G (untuk notifikasi WhatsApp); OS: Windows. | Hardware: Menggunakan perangkat laptop kasir toko dengan penyimpanan data lokal (Local JSON).   |
 
 #### **3\. SPESIFIKASI IPO (INPUT - PROCESSING - OUTPUT - STORAGE - CONTROL)**
 
 ##### **Fitur Fungsional Utama 1: Pencatatan Transaksi Pesanan & Kalkulasi Biaya Otomatis**
 
-- **Input**: Nama pelanggan, nomor telepon, jenis paket layanan (express, komplit, cuci saja, setrika saja, atau satuan sprei/selimut), berat pakaian (kg) atau jumlah satuan (pcs), dan status pembayaran (lunas, belum lunas, atau DP).
+- **Input**: Nama pelanggan, nomor telepon, jenis paket layanan (express, komplit, cuci saja, setrika saja, atau satuan sprei/selimut), berat pakaian (kg) atau jumlah satuan (pcs), dan status pembayaran (lunas atau belum lunas).
 - **Processing**: Memvalidasi data input, mengalikan berat atau jumlah satuan dengan tarif paket yang dipilih, menghitung total harga tagihan secara otomatis, dan mencatat waktu transaksi.
-- **Output**: Tampilan rincian tagihan transaksi pesanan di layar dan pesan konfirmasi bahwa data transaksi berhasil disimpan.
-- **Storage**: Berkas data transaksi terstruktur (lembar data spreadsheet).
+- **Output**: Tampilan rincian tagihan transaksi pesanan di layar konsol dan pesan konfirmasi bahwa data transaksi berhasil disimpan.
+- **Storage**: Berkas data transaksi terstruktur (file JSON lokal).
 - **Control (Error Handling)**: Validasi data wajib (nama tidak boleh kosong, berat/jumlah harus berupa angka > 0); jika input tidak valid sistem akan menampilkan input tidak valid, Transaksi tidak dapat disimpan.
 ##### **Fitur Fungsional Utama 2: Pencarian Data Transaksi & Pembaruan Status Pembayaran**
 
 - **Input**: Kata kunci pencarian (Nama pelanggan atau Nomor telepon).
 - **Processing**: Menelusuri berkas data transaksi berdasarkan nama atau nomor telepon yang cocok, menampilkan informasi transaksi yang ditemukan, dan memperbarui kolom status pembayaran.
 - **Output**: Tampilan rincian transaksi pesanan pelanggan (nama, tanggal, paket, berat, total harga, status pembayaran) dan pesan konfirmasi pembaruan status berhasil.
-- **Storage**: Memperbarui status pembayaran pada baris data transaksi terkait di berkas data (lembar spreadsheet).
+- **Storage**: Memperbarui status pembayaran pada baris data transaksi terkait di berkas data (file JSON lokal).
 - **Control (Error Handling)**: Jika nama atau nomor telepon tidak ditemukan di data, sistem menampilkan pesan bahwa data tidak ditemukan tanpa menyebabkan program terhenti (crash).
 
 #### **4\. DIAGRAM ALIR (FLOWCHART) LOGIKA PROGRAM**
@@ -59,39 +59,46 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
 
 Tuliskan kode semu terstruktur (_pseudocode_) untuk modul logika utama solusi Anda:
 
-ALGORITMA Transaksi_Kasir_Teguk
+ALGORITMA KasirLaundry
 
-```
-KAMUS DATA:
-   kode_produk, nama_produk : STRING
-   harga, jumlah, subtotal, total_bayar, uang_tunai, kembalian : REAL
-   stok_tersedia : INTEGER
-ALUR LOGIKA:
-   START
-   READ kode_produk, jumlah
-```
+```text
+PROGRAM KasirLaundry
+START
+  REPEAT
+    Tampilkan menu (1. Input Transaksi, 2. Cari & Update Status, 3. Rekapitulasi, 0. Keluar)
+    INPUT pilihan
+    IF pilihan == 1 THEN CALL Proses_Menu_1
+    ELSE IF pilihan == 2 THEN CALL Proses_Menu_2
+    ELSE IF pilihan == 3 THEN CALL Proses_Menu_3
+  UNTIL pilihan == 0
+END
 
-```
-   IF stok_tersedia >= jumlah THEN
-      subtotal = harga * jumlah
-      total_bayar = subtotal
-      PRINT total_bayar
-```
-
-```
-      READ uang_tunai
-      IF uang_tunai >= total_bayar THEN
-         kembalian = uang_tunai - total_bayar
-         stok_tersedia = stok_tersedia - jumlah
-         PRINT "Transaksi Sukses", kembalian
-         UPDATE Tabel_Stok, Tabel_Transaksi
-      ELSE
-         PRINT "ERROR: Uang tunai kurang!"
-      ENDIF
-   ELSE
-      PRINT "ERROR: Stok tidak mencukupi!"
-   ENDIF
-   END
+PROCEDURE Proses_Menu_1
+  INPUT nama, no_hp
+  IF nama == "" OR no_hp == "" THEN
+    PRINT "Data belum lengkap, transaksi tidak dapat disimpan"
+    RETURN
+  ENDIF
+  Tampilkan & pilih paket (Express / Komplit / Cuci Saja / Setrika Saja)
+  IF pilihan paket tidak valid THEN
+    PRINT "Paket tidak valid, transaksi dibatalkan"
+    RETURN
+  ENDIF
+  IF ada selimut/sprei (y/n) THEN
+    INPUT jumlah kecil & besar
+  ENDIF
+  INPUT berat pakaian (kg)
+  Hitung otomatis biaya paket + biaya satuan -> total_tagihan
+  PRINT total_tagihan
+  INPUT pembayaran
+  IF pembayaran >= total_tagihan THEN
+    status = "Lunas"
+  ELSE
+    status = "Belum Lunas"
+  ENDIF
+  Simpan data ke file JSON transaksi
+  PRINT nota
+END PROCEDURE
 ```
 
 

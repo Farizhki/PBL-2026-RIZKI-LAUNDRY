@@ -8,15 +8,15 @@
 | [Farizhki] | [2600016027] | Design, Reflect |
 | [M Zacky Alfattah] | [2600016015] | Communicate |
 | [Mutia Fatmawati] | [2600016049] | Frame |
-| [Deva Nayla Maisya] | [2600016039] | Discover, Devine |
+| [Deva Nayla Maisya] | [2600016039] | Discover, Define |
 
 > **Aturan**: Tim memakai **rotating phase lead** — tidak ada peran permanen. Setiap anggota memimpin minimal satu fase. Jadwal fase awal ditetapkan di WS01 dan dapat disesuaikan sepanjang semester.
 
 ## Objek Studi
 
 - **Nama Unit Usaha**: [Rizky Laundry]
-- **Lokasi**: [Jl. Tegal Mulyo No.RT05 RW06, Tamanan, Kec. Banguntapan, Kab. Bantul, Daerah Istimewa Yogyakarta 55191]
-- **Pemilik**: [Rezza Rahayu, 0815-7368-4428]
+- **Lokasi**: [Jl. Kalimo sodo RT05/RW06, Tamanan, Kec. Banguntapan, Kab. Bantul, Daerah Istimewa Yogyakarta 55191]
+- **Pemilik**: [Rezza Rahayu, 082317480455]
 - **Jenis Usaha**: [Laundry]
 
 ## Driving Question
@@ -27,8 +27,8 @@
 
 | Kode | Deliverable | MK Owner | Status | File |
 |---|---|---|---|---|
-| D1 | Problem Brief | Konsep SI | ⬜ Belum | `docs/D1-problem-brief.md` |
-| D2 | System & Solution Design | Konsep SI (+ Dasar Prog) | ⬜ Belum | `docs/D2-solution-design.md` |
+| D1 | Problem Brief | Konsep SI | ☑ Draf | `docs/D1-problem-brief.md` |
+| D2 | System & Solution Design | Konsep SI (+ Dasar Prog) | ☑ Draf | `docs/D2-solution-design.md` |
 | D3 | Tested Solution Prototype | Dasar Prog | ⬜ Belum | `docs/D3-prototipe.md` + `src/` |
 | D4 | Reflection & Portfolio | Kom. Profesional & B. Inggris | ⬜ Belum | `docs/D4-portfolio.md` |
 

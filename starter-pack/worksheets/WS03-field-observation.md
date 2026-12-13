@@ -88,7 +88,7 @@ Pemilik memeriksa buku besar untuk memeriksa status pembayaran pelanggan. Jika b
 |**Rata-rata Waktu Transaksi per Pelanggan**|2 menit|Diukur menggunakan stopwatch untuk 2–3 sampel transaksi input.|
 |**Durasi Rekapitulasi Pengeluaran Mingguan**|<30 menit/minggu|Waktu yang dibutuhkan pemilik setiap minggu untuk merekap pengeluaran.|
 |**Frekuensi Kesalahan Pencatatan / Selisih Hitung**|1–2 kali /bulan|Kejadian salah hitung manual nota atau lupa mencatat item tambahan.|
-|**Jumlah Pelanggan pada Jam Sibuk**|4–7 orang /hari|Rata-rata volume transaksi harian dari data wawancara pemilik.|
+|**Rata-rata Jumlah Pelanggan (Jam Sibuk: 15–16 orang/hari)**|4–7 orang /hari|Rata-rata volume transaksi harian dari data wawancara pemilik (hari ramai mencapai 15–16 orang/hari).|
 
 ## **5. Refleksi & Lembar Pengesahan Tim** 
 
@@ -121,8 +121,6 @@ Tanggal Observasi: 07 Oktober 2026
 | 4 | Audio wawancara 2 | [Bukti Audio 2](../assets/rekaman_suara/Audio%20wawancara%202.m4a) |
 | 5 | Dokumentasi wawancara 1 | [Dokumentasi 1](../assets/foto/Dokumentasi%20wawancara%201.jpg) |
 
-
-
 ## **Hasil Wawancara Terarah**
 
 | **No** | **Pertanyaan Wawancara** | **Responden** | **Hasil/Jawaban** |
@@ -137,19 +135,6 @@ Tanggal Observasi: 07 Oktober 2026
 | **8**  | Perangkat elektronik apa saja yang saat ini dimiliki dan aktif digunakan?                         | pemilik              | Perangkat elektronik yang disebutkan adalah telepon genggam dan laptop. Telepon genggam digunakan untuk berkomunikasi dengan pelanggan melalui WhatsApp, sedangkan laptop pernah digunakan untuk keperluan desain seperti banner dan QRIS.                  |
 | **9**  | Apakah staf saat ini terbiasa mengoperasikan aplikasi komputer atau ponsel untuk membantu pekerjaan sehari-hari?                         | Pemilik              |Pemilik sudah menggunakan telepon genggam dan laptop untuk beberapa keperluan sederhana. Namun, wawancara tidak menjelaskan secara khusus tingkat kemampuan pemilik dalam mengoperasikan aplikasi pencatatan transaksi                   |
 | **10** | Jika dibuatkan alat bantu sistem informasi sederhana, kemudahan atau fitur utama apa yang paling pemilik harapkan?                         |  Pemilik             | Pemilik menyambut adanya alat bantu sederhana karena pencatatan dan rekapitulasi masih dilakukan secara manual dan dirasa membingungkan. Namun, dalam wawancara belum disebutkan secara spesifik fitur apa saja yang diharapkan. Kebutuhan fitur perlu dikonfirmasi kembali kepada pemilik.                  |
-
-##
-
-## **Catatan Observasi Alur Kerja As-Is & Data Kuantitatif**
-
-### **A. Pemetaan Alur Transaksi As-Is (Kronologis Kronik)**
-
-**Jika perlu gambarkan dalam bentuk diagram urutan/tahapan proses yang menggambarkan transaksi yang diamati.**
-
-- **Langkah 1 (Input Pesanan)**: \[ Pelanggan datang langsung atau menggunakan layanan jemput. Pemilik menanyakan paket laundry, menimbang pakaian, serta menanyakan apakah terdapat barang seperti sprei atau selimut yang dihitung per item. Nama dan rincian pesanan ditulis pada nota, kemudian dicatat kembali ke buku besar. \]
-- **Langkah 2 (Kalkulasi & Pembayaran)**: \[ Biaya dihitung berdasarkan jenis paket, berat, atau jumlah barang. Pemilik menanyakan apakah pelanggan akan membayar langsung, atau membayar nanti. Pembayaran dapat dilakukan secara tunai atau melalui QRIS. Pesanan express diprioritaskan sesuai kapasitas laundry. \]
-- **Langkah 3 (Penyerahan Barang)**: \[ Setelah pesanan selesai, pelanggan dihubungi melalui WhatsApp. Pelanggan dapat mengambil sendiri atau menggunakan layanan antar. Sebelum pakaian diserahkan atau diantar, pemilik memeriksa catatan pembayaran pada buku besar. Jika masih ada pembayaran yang belum diselesaikan, pemilik mengonfirmasi pembayaran kepada pelanggan dan pelanggan diarahkan untuk melakukan pembayaran terlebih dahulu. \]
-- **Langkah 4 (Pencatatan Stok & Rekap)**: \[ Pencatatan dilakukan menggunakan buku besar, buku kecil untuk urutan pesanan, dan buku pengeluaran. Pembukuan dilakukan secara mingguan. Pemilik membeli bahan laundry ketika diperlukan dan belum dijelaskan adanya pencatatan stok masuk dan keluar secara terstruktur. \]
 
 **Lembar observasi** (hal yang diamati):
 
