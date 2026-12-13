@@ -28,8 +28,8 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
 | ------------------------------------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | **1\. Process Layer** _(Alur Kerja To-Be)_       | Alur registrasi pesanan kasir, kalkulasi otomatis tagihan laundry, pencarian nota pelanggan, dan pembaruan status pembayaran/pengambilan. | Menggantikan pencatatan buku kertas manual menjadi alur digital terstruktur yang memangkas waktu pelayanan kasir saat peak hours.   |                           |
 | **2\. Data Layer** _(Struktur Data Logis)_       | Entitas Data: Tabel Pelanggan, Tabel Layanan/Tarif, dan Tabel Transaksi Laundry | Entitas data: Berisi atribut wajib: ID Transaksi, Nama, No. Telp, Jenis Paket, Berat (Kg)/Pcs, Total Tagihan, Status Bayar, & Waktu Masuk..    |                           |
-| **3\. Application Layer** _(Modul Program)_      | Modul Input Pesanan & Hitung Otomatis, Modul Pencarian Transaksi, dan Modul Update Status Pembayaran. | Modul Utama: Antarmuka berbasis Python/Spreadsheet GUI sederhana untuk memvalidasi input, menghitung tagihan, dan mengubah status bayar.Login, Input Transaksi, Hitung Total/Diskon, & Rekap. |                           |
-| **4\. Infrastructure Layer** _(Perangkat Fisik)_ | Hardware: Laptop/PC Kasir / Tablet Android; Connectivity: Internet Wi-Fi/4G; OS: Windows/Android. | Hardware: Menggunakan perangkat laptop/tablet kasir toko yang terhubung ke koneksi internet lokal untuk sinkronisasi lembar data.   |
+| **3\. Application Layer** _(Modul Program)_      | Modul Input Pesanan & Hitung Otomatis, Modul Pencarian Transaksi, Modul Update Status Pembayaran, dan Modul Rekapitulasi Periode. | Modul Utama: Antarmuka berbasis CLI Python sederhana untuk memvalidasi input, menghitung tagihan, mencari transaksi, mengubah status bayar, dan menampilkan rekapitulasi. |                           |
+| **4\. Infrastructure Layer** _(Perangkat Fisik)_ | Hardware: Laptop/PC Kasir; Connectivity: Internet Seluler 4G (untuk notifikasi WhatsApp); OS: Windows. | Hardware: Menggunakan perangkat laptop kasir toko dengan penyimpanan data lokal (Local JSON).   |
 
 #### **3\. SPESIFIKASI IPO (INPUT - PROCESSING - OUTPUT - STORAGE - CONTROL)**
 
@@ -39,7 +39,7 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
 - **Processing**: Memvalidasi data input, mengalikan berat atau jumlah satuan dengan tarif paket yang dipilih, menghitung total harga tagihan secara otomatis, dan mencatat waktu transaksi.
 - **Output**: Tampilan rincian tagihan transaksi pesanan di layar konsol dan pesan konfirmasi bahwa data transaksi berhasil disimpan.
 - **Storage**: Berkas data transaksi terstruktur (file JSON lokal).
-- **Control (Error Handling)**: Validasi data wajib (nama tidak boleh kosong, berat/jumlah harus berupa angka > 0); jika input tidak valid sistem akan menampilkan input tidak valid, Transaksi tidak dapat disimpan.
+- **Control (Error Handling)**: Validasi data wajib (nama dan nomor HP tidak boleh kosong, berat/jumlah harus berupa angka > 0); jika input tidak valid sistem akan menampilkan pesan eror dan transaksi tidak dapat disimpan.
 ##### **Fitur Fungsional Utama 2: Pencarian Data Transaksi & Pembaruan Status Pembayaran**
 
 - **Input**: Kata kunci pencarian (Nama pelanggan atau Nomor telepon).
@@ -48,10 +48,21 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
 - **Storage**: Memperbarui status pembayaran pada baris data transaksi terkait di berkas data (file JSON lokal).
 - **Control (Error Handling)**: Jika nama atau nomor telepon tidak ditemukan di data, sistem menampilkan pesan bahwa data tidak ditemukan tanpa menyebabkan program terhenti (crash).
 
+##### **Fitur Fungsional Utama 3: Rekapitulasi Transaksi (Bulanan / Mingguan)**
+
+- **Input**: Pilihan jenis rekapitulasi (1. Bulanan / 2. Mingguan), bulan (`YYYY-MM`), dan minggu yang dipilih (jika mingguan).
+- **Processing**: Memfilter data transaksi dari file JSON berdasarkan bulan atau minggu yang dipilih, lalu menghitung total transaksi dan total pendapatan.
+- **Output**: Tampilan ringkasan rekapitulasi transaksi periode yang dipilih di layar konsol, atau pesan jika tidak ada transaksi pada periode tersebut.
+- **Storage**: Membaca berkas data transaksi terstruktur (file JSON lokal).
+- **Control (Error Handling)**: Jika tidak ada transaksi pada bulan atau minggu yang dipilih, sistem menampilkan pesan informasi dan kembali ke pilihan jenis rekap tanpa crash.
+
 #### **4\. DIAGRAM ALIR (FLOWCHART) LOGIKA PROGRAM**
 
-[[Flowchart](https://github.com/Farizhki/PBL-2026-RIZKI-LAUNDRY/blob/main/starter-pack/assets/Flowchart%2CPseducode%20dan%20BPM/Flowchart.drawio.png)]
-[[Pseuducode](https://github.com/Farizhki/PBL-2026-RIZKI-LAUNDRY/blob/8d3b36ef5b20ccf7e68ceef11c4f42ce40fd27ad/starter-pack/assets/Flowchart%2CPseducode%20dan%20BPM/Pseuducode.md)]
+[[Flowchart](https://github.com/Farizhki/PBL-2026-RIZKI-LAUNDRY/blob/main/starter-pack/assets/Flowchart%2CPseducode%20dan%20BPM/Flowchart.png)]
+[[Pseuducode Menu Utama](https://github.com/Farizhki/PBL-2026-RIZKI-LAUNDRY/blob/main/starter-pack/assets/Flowchart%2CPseducode%20dan%20BPM/Pseuducode%20menu%20utama.md)]
+[[Pseuducode Menu 1](https://github.com/Farizhki/PBL-2026-RIZKI-LAUNDRY/blob/main/starter-pack/assets/Flowchart%2CPseducode%20dan%20BPM/Pseuducode%20menu%201.md)]
+[[Pseuducode Menu 2](https://github.com/Farizhki/PBL-2026-RIZKI-LAUNDRY/blob/main/starter-pack/assets/Flowchart%2CPseducode%20dan%20BPM/Pseuducode%20menu%202.md)]
+[[Pseuducode Menu 3](https://github.com/Farizhki/PBL-2026-RIZKI-LAUNDRY/blob/main/starter-pack/assets/Flowchart%2CPseducode%20dan%20BPM/Pseuducode%20menu%203.md)]
 
 
 
@@ -65,15 +76,15 @@ ALGORITMA KasirLaundry
 PROGRAM KasirLaundry
 START
   REPEAT
-    Tampilkan menu (1. Input Transaksi, 2. Cari & Update Status, 3. Rekapitulasi, 0. Keluar)
+    Tampilkan menu (1. Catat Transaksi Baru, 2. Cari Transaksi & Update Status, 3. Rekapitulasi, 4. Keluar)
     INPUT pilihan
-    IF pilihan == 1 THEN CALL Proses_Menu_1
-    ELSE IF pilihan == 2 THEN CALL Proses_Menu_2
-    ELSE IF pilihan == 3 THEN CALL Proses_Menu_3
-  UNTIL pilihan == 0
+    IF pilihan == 1 THEN CALL CatatTransaksiBaru
+    ELSE IF pilihan == 2 THEN CALL CariTransaksi
+    ELSE IF pilihan == 3 THEN CALL Rekapitulasi
+  UNTIL pilihan == 4
 END
 
-PROCEDURE Proses_Menu_1
+PROCEDURE CatatTransaksiBaru
   INPUT nama, no_hp
   IF nama == "" OR no_hp == "" THEN
     PRINT "Data belum lengkap, transaksi tidak dapat disimpan"

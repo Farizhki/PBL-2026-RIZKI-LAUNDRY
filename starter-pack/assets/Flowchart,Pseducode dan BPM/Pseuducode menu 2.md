@@ -14,5 +14,8 @@ PROSEDUR CariTransaksi:
         Kembali ke menu utama
     JIKA TIDAK (belum lunas)
         Minta input nominal pembayaran
-        Ubah status pembayaran menjadi "Lunas"
+        JIKA nominal pembayaran >= total tagihan MAKA
+            Ubah status pembayaran menjadi "Lunas"
+        JIKA TIDAK
+            Tampilkan "Nominal pembayaran kurang, status tetap Belum Lunas"
         Kembali ke menu utama

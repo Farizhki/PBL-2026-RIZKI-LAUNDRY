@@ -21,8 +21,7 @@ PROSEDUR CatatTransaksiBaru:
     Tanya "Ada selimut? (y/n)"
 
     JIKA jawaban = YA MAKA
-        Minta input jumlah selimut kecil dan besar
-        Minta input jumlah selimut
+        Minta input jumlah selimut/sprei kecil dan besar
         Minta input berat pakaian (kg)
     JIKA TIDAK
         Minta input berat pakaian (kg)
