@@ -36,9 +36,9 @@ Petakan minimal **3 User Story Utama** yang langsung menjawab akar masalah pada 
 - **Sebagai (_As a_)**:
 Pemilik Laundry
 - **Saya ingin (_I want to_)**:
-Saya ingin mencatat transaksi pelanggan dan menghitung secara secara otomatis.
+Mencatat transaksi pelanggan dan menghitung total biaya secara otomatis.
 - **Sehingga (_So that_)**:
-Sehingga pencatatan transaksi lebih terstruktur dan memudahkan dalam pencarian data.
+Pencatatan transaksi lebih terstruktur dan memudahkan dalam pencarian data.
 
 #### **User Story 2 (Fitur Manajemen Data)**
 - **Sebagai (_As a_)**:
@@ -53,7 +53,7 @@ Sehingga saya dapat melihat status pembayaran pelanggan dengan lebih mudah dan c
 - **Sebagai (_As a_)**:
 Pemilik Usaha.
 - **Saya ingin (_I want to_)**:
-Saya ingin melihat rekapitulasi transaksi dalam bentuk spreadsheet
+Melihat rekapitulasi transaksi melalui sistem CLI Python.
 - **Sehingga (_So that_)**:
 Tidak perlu menghitung nota fisik dan catatan di buku besar secara manual.
 
