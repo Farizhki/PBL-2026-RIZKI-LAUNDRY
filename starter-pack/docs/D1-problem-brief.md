@@ -32,7 +32,7 @@
   1. Integrasi gateway pembayaran online / QRIS otomatis.
   2. Rekapitulasi pengeluaran operasional (fokus utama proyek adalah pencatatan transaksi masuk dan status pembayaran pelanggan, serta memerlukan struktur data yang berbeda).
   3. Pemesanan dan manajemen stok otomatis (pencatatan stok belum terstruktur dan pembelian bahan masih dilakukan manual saat habis).
-- **Asumsi yang dipakai**: Sistem pencatatan dan pencarian transaksi akan digunakan langsung oleh pemilik Rizky Laundry berbasis CLI Python dengan penyimpanan data lokal (JSON). Data transaksi dimasukkan secara manual oleh pemilik.
+- **Asumsi yang dipakai**: Sistem pencatatan dan pencarian transaksi akan digunakan langsung oleh pemilik Rizky Laundry berbasis CLI Python dengan penyimpanan data lokal (CSV) yang dapat dibuka/diekspor-impor langsung ke Spreadsheet (Excel/Google Sheets). Data transaksi dimasukkan secara manual oleh pemilik.
 
 ## 4. Data Kuantitatif Pendukung
 
