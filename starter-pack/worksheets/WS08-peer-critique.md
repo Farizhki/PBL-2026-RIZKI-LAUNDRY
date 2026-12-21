@@ -68,6 +68,6 @@ Saring umpan balik di atas menggunakan 3 Dimensi Kelayakan O'Brien (Operasional,
 * [x] Tim penilai memberikan rating profesional pada TPL-09 (Meeting & Assessment Log).
 
 
-- Tanggal Pengesahan: 13 November 2026
+- Tanggal Pengesahan: 13 Desember 2026
 - Tanda Tangan Phase Lead 4 (Design): Farizhki [Tanda tangan](https://github.com/Farizhki/PBL-2026-RIZKI-LAUNDRY/blob/main/starter-pack/assets/tanda_tangan/Tanda%20tangan%20Farizkhi.jpeg)
 - mTanda Tangan Dosen Pembimbing / Coach: Muhammad Ibnu Zappriliannur Syadin [Tanda tangan](https://github.com/Farizhki/PBL-2026-RIZKI-LAUNDRY/blob/main/starter-pack/assets/tanda_tangan/Tanda%20tangan%20mentor.jpeg)
