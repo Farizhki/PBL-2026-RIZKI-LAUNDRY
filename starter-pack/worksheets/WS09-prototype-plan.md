@@ -23,10 +23,10 @@ Petunjuk: Pecah spesifikasi D2 (*IPO & Flowchart*) menjadi 3–5 modul program C
 
 | Kode Modul | Nama Modul Program CLI | Deskripsi Fungsi & Fitur Utama | Penanggung Jawab (PIC Individu) | Target Estimasi Waktu (Jam) |
 | :---: | :--- | :--- | :--- | :---: |
-| **MOD-01** | **Main Menu & Navigation (`main.py`)** | Menampilkan menu utama konsol (1. Catat Transaksi Baru, 2. Cari & Update Status, 3. Rekapitulasi, 4. Keluar), mengelola perulangan navigasi, dan keluar aplikasi. | M. Faris Ilham / 2600016014 | 10 Jam |
+| **MOD-01** | **Main Menu & Navigation (`main.py`)** | Menampilkan menu utama konsol (1. Catat Transaksi Baru, 2. Cari & Update Status, 3. Rekapitulasi, 4. Keluar), mengelola perulangan navigasi. | M. Faris Ilham / 2600016014 | 10 Jam |
 | **MOD-02** | **Transaksi & Kalkulasi (`transaksi_module.py`)** | Input nama & no. HP pelanggan, pilih paket layanan (Express/Komplit/Cuci Saja/Setrika Saja), input selimut/sprei & berat (kg), hitung total otomatis, cek pembayaran/kembalian, & cetak nota. | Farizhki / 2600016027 | 10 Jam |
 | **MOD-03** | **Penyimpanan CSV (`storage_module.py`)** | Inisialisasi `transaksi.csv` baca & simpan data transaksi (`csv.DictReader` / `csv.DictWriter`), dan pembaruan baris status pembayaran di CSV. | M. Zacky Alfattah / 2600016015 | 10 Jam |
-| **MOD-04** | **Pencarian & Update Status (`pencarian_module.py`)** | Mencari transaksi berdasarkan nama atau nomor HP pelanggan, menampilkan detail transaksi, memvalidasi nominal pembayaran, & mengubah status menjadi `Lunas`. | Deva Nayla Maisya / 2600016039 | 8 Jam |
+| **MOD-04** | **Pencarian & Update Status (`pencarian_module.py`)** | Mencari transaksi berdasarkan nama atau nomor HP pelanggan, menampilkan detail transaksi, memvalidasi nominal pembayaran, & mengubah status menjadi `Lunas`atau `belum lunas`. | Deva Nayla Maisya / 2600016039 | 8 Jam |
 | **MOD-05** | **Rekapitulasi Periode (`rekap_module.py`)** | Membaca `transaksi.csv`, memfilter transaksi berdasarkan bulan (`YYYY-MM`) atau minggu terpilih, serta menghitung total transaksi & total pendapatan. | Mutia Fatmawati / 2600016049 | 8 Jam |
 
 ---
@@ -46,10 +46,10 @@ Petunjuk: Pecah spesifikasi D2 (*IPO & Flowchart*) menjadi 3–5 modul program C
 
 | Peran | Nama Mahasiswa | NIM | Tanda Tangan | Tanggal |
 | :--- | :--- | :---: | :---: | :---: |
-| **Phase Lead 5 (Build)** | M. Faris Ilham | 2600016014 | _______________ | ___________ |
-| **Anggota Tim 1** | Farizhki | 2600016027 | _______________ | ___________ |
-| **Anggota Tim 2** | M. Zacky Alfattah | 2600016015 | _______________ | ___________ |
-| **Anggota Tim 3** | Deva Nayla Maisya | 2600016039 | _______________ | ___________ |
-| **Anggota Tim 4** | Mutia Fatmawati | 2600016049 | _______________ | ___________ |
+| **Phase Lead 5 (Build)** | M. Faris Ilham | 2600016014 | [Lihat tanda tangan](https://github.com/Farizhki/PBL-2026-RIZKI-LAUNDRY/blob/main/starter-pack/assets/tanda_tangan/Tanda%20tangan%20Faris.jpeg) | ___________ |
+| **Anggota Tim 1** | Farizhki | 2600016027 | [Lihat tanda tangan](https://github.com/Farizhki/PBL-2026-RIZKI-LAUNDRY/blob/main/starter-pack/assets/tanda_tangan/Tanda%20tangan%20Farizkhi.jpeg) | ___________ |
+| **Anggota Tim 2** | M. Zacky Alfattah | 2600016015 | [Lihat tanda tangan](https://github.com/Farizhki/PBL-2026-RIZKI-LAUNDRY/blob/main/starter-pack/assets/tanda_tangan/Tanda%20tangan%20Fattah.jpeg) | ___________ |
+| **Anggota Tim 3** | Deva Nayla Maisya | 2600016039 | [Lihat Tanda tangan](https://github.com/Farizhki/PBL-2026-RIZKI-LAUNDRY/blob/main/starter-pack/assets/tanda_tangan/Tanda%20tangan%20Nayla.jpeg) | ___________ |
+| **Anggota Tim 4** | Mutia Fatmawati | 2600016049 | [Lihat tanda tangan](https://github.com/Farizhki/PBL-2026-RIZKI-LAUNDRY/blob/main/starter-pack/assets/tanda_tangan/Tanda%20tangan%20Mutia.jpeg) | ___________ |
 
 * **Dosen Pengampu / Coach**: ________________________ | **Status Checkpoint WS09**: [  ] Disetujui  [  ] Revisi Minor
