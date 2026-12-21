@@ -63,9 +63,9 @@ _[Tempel flowchart di `assets/` dan tulis pseudocode di bawah]_
 
 ## 5. Hasil Validasi Pemilik Usaha
 
-- **Tanggal validasi**: [DD/MM/YYYY]
-- **Feedback pemilik**: [...]
-- **Perubahan setelah validasi**: [...]
+- **Tanggal validasi**: [10/11/2026]
+- **Feedback pemilik**: Approved 
+- **Perubahan setelah validasi**:
 
 ---
 

@@ -38,7 +38,7 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
 - **Input**: Nama pelanggan, nomor telepon, jenis paket layanan (express, komplit, cuci saja, setrika saja, atau satuan sprei/selimut), berat pakaian (kg) atau jumlah satuan (pcs), dan status pembayaran (lunas atau belum lunas).
 - **Processing**: Memvalidasi data input, mengalikan berat atau jumlah satuan dengan tarif paket yang dipilih, menghitung total harga tagihan secara otomatis, dan mencatat waktu transaksi.
 - **Output**: Tampilan rincian tagihan transaksi pesanan di layar konsol dan pesan konfirmasi bahwa data transaksi berhasil disimpan.
-- **Storage**: Berkas data transaksi terstruktur (file CSV lokal).
+- **Storage**: Berkas data transaksi terstruktur (file JSON lokal).
 - **Control (Error Handling)**: Validasi data wajib (nama dan nomor HP tidak boleh kosong, berat/jumlah harus berupa angka > 0); jika input tidak valid sistem akan menampilkan pesan eror dan transaksi tidak dapat disimpan.
 ##### **Fitur Fungsional Utama 2: Pencarian Data Transaksi & Pembaruan Status Pembayaran**
 
