@@ -29,7 +29,7 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
 | **1\. Process Layer** _(Alur Kerja To-Be)_       | Alur registrasi pesanan kasir, kalkulasi otomatis tagihan laundry, pencarian nota pelanggan, dan pembaruan status pembayaran/pengambilan. | Menggantikan pencatatan buku kertas manual menjadi alur digital terstruktur yang memangkas waktu pelayanan kasir saat peak hours.   |                           |
 | **2\. Data Layer** _(Struktur Data Logis)_       | Entitas Data: Tabel Pelanggan, Tabel Layanan/Tarif, dan Tabel Transaksi Laundry | Entitas data: Berisi atribut wajib: ID Transaksi, Nama, No. Telp, Jenis Paket, Berat (Kg)/Pcs, Total Tagihan, Status Bayar, & Waktu Masuk..    |                           |
 | **3\. Application Layer** _(Modul Program)_      | Modul Input Pesanan & Hitung Otomatis, Modul Pencarian Transaksi, Modul Update Status Pembayaran, dan Modul Rekapitulasi Periode. | Modul Utama: Antarmuka berbasis CLI Python sederhana untuk memvalidasi input, menghitung tagihan, mencari transaksi, mengubah status bayar, dan menampilkan rekapitulasi. |                           |
-| **4\. Infrastructure Layer** _(Perangkat Fisik)_ | Hardware: Laptop/PC Kasir; Connectivity: Internet Seluler 4G (untuk notifikasi WhatsApp); OS: Windows. | Hardware: Menggunakan perangkat laptop kasir toko dengan penyimpanan data lokal (Local JSON).   |
+| **4\. Infrastructure Layer** _(Perangkat Fisik)_ | Hardware: Laptop/PC Kasir; Connectivity: Internet Seluler 4G (untuk notifikasi WhatsApp); OS: Windows. | Hardware: Menggunakan perangkat laptop kasir toko dengan penyimpanan data lokal (Local CSV).   |
 
 #### **3\. SPESIFIKASI IPO (INPUT - PROCESSING - OUTPUT - STORAGE - CONTROL)**
 
@@ -38,22 +38,22 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
 - **Input**: Nama pelanggan, nomor telepon, jenis paket layanan (express, komplit, cuci saja, setrika saja, atau satuan sprei/selimut), berat pakaian (kg) atau jumlah satuan (pcs), dan status pembayaran (lunas atau belum lunas).
 - **Processing**: Memvalidasi data input, mengalikan berat atau jumlah satuan dengan tarif paket yang dipilih, menghitung total harga tagihan secara otomatis, dan mencatat waktu transaksi.
 - **Output**: Tampilan rincian tagihan transaksi pesanan di layar konsol dan pesan konfirmasi bahwa data transaksi berhasil disimpan.
-- **Storage**: Berkas data transaksi terstruktur (file JSON lokal).
+- **Storage**: Berkas data transaksi terstruktur (file CSV lokal).
 - **Control (Error Handling)**: Validasi data wajib (nama dan nomor HP tidak boleh kosong, berat/jumlah harus berupa angka > 0); jika input tidak valid sistem akan menampilkan pesan eror dan transaksi tidak dapat disimpan.
 ##### **Fitur Fungsional Utama 2: Pencarian Data Transaksi & Pembaruan Status Pembayaran**
 
 - **Input**: Kata kunci pencarian (Nama pelanggan atau Nomor telepon).
 - **Processing**: Menelusuri berkas data transaksi berdasarkan nama atau nomor telepon yang cocok, menampilkan informasi transaksi yang ditemukan, dan memperbarui kolom status pembayaran.
 - **Output**: Tampilan rincian transaksi pesanan pelanggan (nama, tanggal, paket, berat, total harga, status pembayaran) dan pesan konfirmasi pembaruan status berhasil.
-- **Storage**: Memperbarui status pembayaran pada baris data transaksi terkait di berkas data (file JSON lokal).
+- **Storage**: Memperbarui status pembayaran pada baris data transaksi terkait di berkas data (file CSV lokal).
 - **Control (Error Handling)**: Jika nama atau nomor telepon tidak ditemukan di data, sistem menampilkan pesan bahwa data tidak ditemukan tanpa menyebabkan program terhenti (crash).
 
 ##### **Fitur Fungsional Utama 3: Rekapitulasi Transaksi (Bulanan / Mingguan)**
 
 - **Input**: Pilihan jenis rekapitulasi (1. Bulanan / 2. Mingguan), bulan (`YYYY-MM`), dan minggu yang dipilih (jika mingguan).
-- **Processing**: Memfilter data transaksi dari file JSON berdasarkan bulan atau minggu yang dipilih, lalu menghitung total transaksi dan total pendapatan.
+- **Processing**: Memfilter data transaksi dari file CSV berdasarkan bulan atau minggu yang dipilih, lalu menghitung total transaksi dan total pendapatan.
 - **Output**: Tampilan ringkasan rekapitulasi transaksi periode yang dipilih di layar konsol, atau pesan jika tidak ada transaksi pada periode tersebut.
-- **Storage**: Membaca berkas data transaksi terstruktur (file JSON lokal).
+- **Storage**: Membaca berkas data transaksi terstruktur (file CSV lokal).
 - **Control (Error Handling)**: Jika tidak ada transaksi pada bulan atau minggu yang dipilih, sistem menampilkan pesan informasi dan kembali ke pilihan jenis rekap tanpa crash.
 
 #### **4\. DIAGRAM ALIR (FLOWCHART) LOGIKA PROGRAM**
@@ -107,7 +107,7 @@ PROCEDURE CatatTransaksiBaru
   ELSE
     status = "Belum Lunas"
   ENDIF
-  Simpan data ke file JSON transaksi
+  Simpan data ke file CSV transaksi
   PRINT nota
 END PROCEDURE
 ```
