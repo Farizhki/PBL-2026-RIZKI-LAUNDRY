@@ -1,218 +1,124 @@
 """
-Digital Problem Framing Mini Project — Starter Code
-===================================================
-Program ini adalah template awal untuk prototipe CLI.
-Ganti isi fungsi dan menu sesuai dengan masalah yang kalian temukan.
-
-Petunjuk:
-1. Jalankan: python src/main.py
-2. Mulai dari menu paling sederhana, lalu tambah fitur bertahap
-3. Selalu uji setiap fitur baru sebelum menambah yang lain
+MOD-01: Main Menu & Navigation (src/main.py)
+Sistem Pencatatan dan Pencarian Transaksi Rizky Laundry
+Kelompok Tulip (Kelas A) — PIC: M. Faris Ilham (2600016014)
 """
 
 import os
-import csv
-from datetime import datetime
+
+# ============================================================
+# INTEGRASI AMAN DENGAN MODUL TIM (MOD-02 s.d. MOD-05)
+# ============================================================
+# Otomatis terhubung jika file modul teman sudah ada di src/.
+# Jika belum ada saat uji mandiri, bernilai None agar tidak crash.
+try:
+    import storage_module
+except ImportError:
+    storage_module = None
+
+try:
+    import transaksi_module
+except ImportError:
+    transaksi_module = None
+
+try:
+    import pencarian_module
+except ImportError:
+    pencarian_module = None
+
+try:
+    import rekap_module
+except ImportError:
+    rekap_module = None
 
 
 # ============================================================
-# KONFIGURASI
-# ============================================================
-
-NAMA_FILE_DATA = "data_penjualan.csv"  # File untuk menyimpan data
-FIELDNAMES = ["tanggal", "item", "harga", "jumlah"]  # Kolom data
-
-
-# ============================================================
-# FUNGSI-FUNGSI UTAMA
+# FUNGSI TAMPILAN & UTILITAS
 # ============================================================
 
 def clear_screen():
-    """Membersihkan layar terminal."""
-    os.system('cls' if os.name == 'nt' else 'clear')
+    """Membersihkan layar terminal (Windows & Linux/Mac)."""
+    os.system("cls" if os.name == "nt" else "clear")
 
 
 def tampilkan_header(judul):
-    """Menampilkan header yang rapi."""
-    print("\n" + "=" * 50)
+    """Menampilkan header yang rapi dan seragam."""
+    print("\n" + "=" * 55)
     print(f"  {judul}")
-    print("=" * 50)
+    print("=" * 55)
+
+
+def jeda_layar():
+    """Menahan tampilan agar kasir sempat membaca hasil."""
+    input("\nTekan [ENTER] untuk kembali ke Menu Utama...")
 
 
 def tampilkan_menu():
-    """Menampilkan menu utama."""
-    tampilkan_header("MENU UTAMA")
-    print("  1. Tambah Data Penjualan")
-    print("  2. Lihat Semua Data")
-    print("  3. Lihat Total Penjualan Hari Ini")
-    print("  4. Cari Item")
-    print("  0. Keluar")
-    print("-" * 50)
+    """Menampilkan daftar 4 menu utama Rizky Laundry."""
+    tampilkan_header("SISTEM KASIR & TRANSAKSI RIZKY LAUNDRY")
+    print("  1. Catat Transaksi Baru")
+    print("  2. Cari Transaksi & Update Status Pembayaran")
+    print("  3. Rekapitulasi Transaksi (Bulanan / Mingguan)")
+    print("  4. Keluar")
+    print("-" * 55)
 
 
-def inisialisasi_file():
-    """Membuat file CSV jika belum ada."""
-    if not os.path.exists(NAMA_FILE_DATA):
-        with open(NAMA_FILE_DATA, mode='w', newline='', encoding='utf-8') as file:
-            writer = csv.DictWriter(file, fieldnames=FIELDNAMES)
-            writer.writeheader()
-        print(f"[INFO] File {NAMA_FILE_DATA} berhasil dibuat.")
-
-
-def baca_data():
-    """Membaca semua data dari file CSV."""
-    data = []
-    if os.path.exists(NAMA_FILE_DATA):
-        with open(NAMA_FILE_DATA, mode='r', encoding='utf-8') as file:
-            reader = csv.DictReader(file)
-            for row in reader:
-                data.append(row)
-    return data
-
-
-def simpan_data(data_baru):
-    """Menambahkan data baru ke file CSV."""
-    with open(NAMA_FILE_DATA, mode='a', newline='', encoding='utf-8') as file:
-        writer = csv.DictWriter(file, fieldnames=FIELDNAMES)
-        writer.writerow(data_baru)
+def jalankan_inisialisasi():
+    """Memastikan file transaksi.csv siap sebelum program dipakai (MOD-03)."""
+    if storage_module is not None and hasattr(storage_module, "inisialisasi_csv"):
+        storage_module.inisialisasi_csv()
 
 
 # ============================================================
-# MENU-MENU APLIKASI
-# ============================================================
-
-def tambah_data():
-    """Menu untuk menambah data penjualan baru."""
-    tampilkan_header("TAMBAH DATA PENJUALAN")
-
-    item = input("Nama item: ").strip()
-    if not item:
-        print("[ERROR] Nama item tidak boleh kosong!")
-        return
-
-    try:
-        harga = float(input("Harga per item (Rp): "))
-        jumlah = int(input("Jumlah: "))
-    except ValueError:
-        print("[ERROR] Harga dan jumlah harus berupa angka!")
-        return
-
-    tanggal = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-
-    data_baru = {
-        "tanggal": tanggal,
-        "item": item,
-        "harga": str(harga),
-        "jumlah": str(jumlah)
-    }
-
-    simpan_data(data_baru)
-    print(f"\n[OK] Data '{item}' berhasil disimpan!")
-
-
-def lihat_semua_data():
-    """Menu untuk melihat semua data."""
-    tampilkan_header("SEMUA DATA PENJUALAN")
-
-    data = baca_data()
-
-    if not data:
-        print("[INFO] Belum ada data.")
-        return
-
-    print(f"{'No':<5} {'Tanggal':<20} {'Item':<20} {'Harga':<15} {'Jumlah':<8} {'Total':<15}")
-    print("-" * 85)
-
-    for i, row in enumerate(data, 1):
-        harga = float(row['harga'])
-        jumlah = int(row['jumlah'])
-        total = harga * jumlah
-        print(f"{i:<5} {row['tanggal']:<20} {row['item']:<20} Rp{harga:>10,.0f} {jumlah:>6} Rp{total:>10,.0f}")
-
-    print("-" * 85)
-    print(f"Total data: {len(data)} records")
-
-
-def lihat_total_hari_ini():
-    """Menu untuk melihat total penjualan hari ini."""
-    tampilkan_header("TOTAL PENJUALAN HARI INI")
-
-    data = baca_data()
-    tanggal_hari_ini = datetime.now().strftime("%Y-%m-%d")
-
-    total = 0
-    count = 0
-
-    for row in data:
-        if row['tanggal'].startswith(tanggal_hari_ini):
-            harga = float(row['harga'])
-            jumlah = int(row['jumlah'])
-            total += harga * jumlah
-            count += 1
-
-    print(f"Tanggal: {tanggal_hari_ini}")
-    print(f"Jumlah transaksi: {count}")
-    print(f"Total penjualan: Rp {total:,.0f}")
-
-    if count == 0:
-        print("[INFO] Belum ada penjualan hari ini.")
-
-
-def cari_item():
-    """Menu untuk mencari item."""
-    tampilkan_header("CARI ITEM")
-
-    keyword = input("Masukkan nama item yang dicari: ").strip().lower()
-
-    if not keyword:
-        print("[ERROR] Kata kunci tidak boleh kosong!")
-        return
-
-    data = baca_data()
-    hasil = [row for row in data if keyword in row['item'].lower()]
-
-    if not hasil:
-        print(f"[INFO] Item '{keyword}' tidak ditemukan.")
-        return
-
-    print(f"\nHasil pencarian '{keyword}':")
-    print(f"{'No':<5} {'Tanggal':<20} {'Item':<20} {'Harga':<15} {'Jumlah':<8}")
-    print("-" * 70)
-
-    for i, row in enumerate(hasil, 1):
-        harga = float(row['harga'])
-        print(f"{i:<5} {row['tanggal']:<20} {row['item']:<20} Rp{harga:>10,.0f} {row['jumlah']:>6}")
-
-    print(f"\nDitemukan {len(hasil)} records.")
-
-
-# ============================================================
-# PROGRAM UTAMA
+# PROGRAM UTAMA (LOOP NAVIGASI)
 # ============================================================
 
 def main():
-    """Fungsi utama yang menjalankan program."""
-    inisialisasi_file()
+    """Fungsi utama pengelola alur navigasi menu 1-4."""
+    jalankan_inisialisasi()
 
     while True:
+        clear_screen()
         tampilkan_menu()
-        pilihan = input("Pilih menu (0-4): ").strip()
+
+        try:
+            pilihan = input("Pilih menu (1-4): ").strip()
+        except KeyboardInterrupt:
+            print("\n\nProgram dihentikan oleh pengguna. Sampai jumpa!")
+            break
 
         if pilihan == "1":
-            tambah_data()
-        elif pilihan == "2":
-            lihat_semua_data()
-        elif pilihan == "3":
-            lihat_total_hari_ini()
-        elif pilihan == "4":
-            cari_item()
-        elif pilihan == "0":
-            print("\nTerima kasih! Sampai jumpa.")
-            break
-        else:
-            print("[ERROR] Pilihan tidak valid!")
+            tampilkan_header("MENU 1: CATAT TRANSAKSI BARU")
+            if transaksi_module is not None and hasattr(transaksi_module, "catat_transaksi_baru"):
+                transaksi_module.catat_transaksi_baru()
+            else:
+                print("[INFO] MOD-02 (transaksi_module.py) belum terhubung di folder src/.")
+            jeda_layar()
 
-        input("\nTekan Enter untuk melanjutkan...")
+        elif pilihan == "2":
+            tampilkan_header("MENU 2: CARI & UPDATE STATUS PEMBAYARAN")
+            if pencarian_module is not None and hasattr(pencarian_module, "cari_dan_update_status"):
+                pencarian_module.cari_dan_update_status()
+            else:
+                print("[INFO] MOD-04 (pencarian_module.py) belum terhubung di folder src/.")
+            jeda_layar()
+
+        elif pilihan == "3":
+            tampilkan_header("MENU 3: REKAPITULASI TRANSAKSI")
+            if rekap_module is not None and hasattr(rekap_module, "tampilkan_rekapitulasi"):
+                rekap_module.tampilkan_rekapitulasi()
+            else:
+                print("[INFO] MOD-05 (rekap_module.py) belum terhubung di folder src/.")
+            jeda_layar()
+
+        elif pilihan == "4":
+            print("\nTerima kasih telah menggunakan Sistem Rizky Laundry.")
+            print("Menutup aplikasi...")
+            break
+
+        else:
+            print("\n[PERINGATAN] Pilihan tidak valid! Masukkan angka 1 sampai 4.")
+            jeda_layar()
 
 
 if __name__ == "__main__":
