@@ -122,4 +122,4 @@ Dengan ini, pemilik / manajer UMKM mitra menyatakan setuju atas rumusan kebutuha
 **Tanda Tangan Tim & Pengesahan Dosen**:
 
 - **Phase Lead 3 (Define)**: Deva Nayla Maisya — 2600016039 (Tanggal: 24/10/2026) [Tanda Tangan Digital](https://github.com/Farizhki/PBL-2026-RIZKI-LAUNDRY/blob/main/starter-pack/assets/tanda_tangan/Tanda%20tangan%20Nayla.jpeg)
-- **Dosen Coach**: Muhammad Ibnu Zappriliannur Syadin — 2300016045 (Tanggal: 08/11/2026) [Tanda Tangan Digital](https://github.com/Farizhki/PBL-2026-RIZKI-LAUNDRY/blob/main/starter-pack/assets/tanda_tangan/Tanda%20tangan%20mentor.jpeg) [✓] Approved
+- **Dosen Coach**: Muhammad Ibnu Zappriliannur Syadin — 2300016045 (Tanggal: 12/11/2026) [Tanda Tangan Digital](https://github.com/Farizhki/PBL-2026-RIZKI-LAUNDRY/blob/main/starter-pack/assets/tanda_tangan/Tanda%20tangan%20mentor.jpeg) [✓] Approved
