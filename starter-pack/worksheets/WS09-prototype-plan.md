@@ -19,15 +19,17 @@
 
 ### **2. TABEL DEKOMPOSISI MODUL & PEMBAGIAN OWNERSHIP FITUR**
 
+Catatan teknis: mengikuti template PBL Level 1, seluruh fitur ditulis sebagai fungsi di `main.py`. `datastore.py` dan `ui.py` disediakan dosen dan tidak diubah.
+
 Petunjuk: Pecah spesifikasi D2 (*IPO & Flowchart*) menjadi 3–5 modul program CLI terisolasi dan alokasikan penanggung jawab (*PIC*) individu secara adil.
 
 | Kode Modul | Nama Modul Program CLI | Deskripsi Fungsi & Fitur Utama | Penanggung Jawab (PIC Individu) | Target Estimasi Waktu (Jam) |
 | :---: | :--- | :--- | :--- | :---: |
-| **MOD-01** | **Main Menu & Navigation (`main.py`)** | Menampilkan menu utama konsol (1. Catat Transaksi Baru, 2. Cari & Update Status, 3. Rekapitulasi, 4. Keluar), mengelola perulangan navigasi. | M. Faris Ilham / 2600016014 | 10 Jam |
-| **MOD-02** | **Transaksi & Kalkulasi (`transaksi_module.py`)** | Input nama & no. HP pelanggan, pilih paket layanan (Express/Komplit/Cuci Saja/Setrika Saja), input selimut/sprei & berat (kg), hitung total otomatis, cek pembayaran/kembalian, & cetak nota. | Farizhki / 2600016027 | 10 Jam |
-| **MOD-03** | **Penyimpanan CSV (`storage_module.py`)** | Inisialisasi `transaksi.csv` baca & simpan data transaksi (`csv.DictReader` / `csv.DictWriter`), dan pembaruan baris status pembayaran di CSV. | M. Zacky Alfattah / 2600016015 | 10 Jam |
-| **MOD-04** | **Pencarian & Update Status (`pencarian_module.py`)** | Mencari transaksi berdasarkan nama atau nomor HP pelanggan, menampilkan detail transaksi, memvalidasi nominal pembayaran, & mengubah status menjadi `Lunas`atau `belum lunas`. | Deva Nayla Maisya / 2600016039 | 8 Jam |
-| **MOD-05** | **Rekapitulasi Periode (`rekap_module.py`)** | Membaca `transaksi.csv`, memfilter transaksi berdasarkan bulan (`YYYY-MM`) atau minggu terpilih, serta menghitung total transaksi & total pendapatan. | Mutia Fatmawati / 2600016049 | 8 Jam |
+| **MOD-01** | **Menu Utama (`susun_menu()` di `main.py`)** | Menyusun menu konsol (1. Catat Transaksi Baru, 2. Cari & Update Status, 3. Rekapitulasi, 0. Keluar). Perulangan navigasi memakai `ui.jalankan_menu()`. | M. Faris Ilham / 2600016014 | 10 Jam |
+| **MOD-02** | **Transaksi & Kalkulasi (`catat_transaksi()`)** | Input nama & no. HP pelanggan, pilih paket (Express/Komplit/Cuci Saja/Setrika Saja), input berat (kg) & jumlah sprei/selimut (kecil, sedang/besar), hitung total otomatis, cek pembayaran/DP/kembalian, & cetak nota. | Farizhki / 2600016027 | 10 Jam |
+| **MOD-03** | **Tabel & Penyimpanan Data (`Nota`)** | Mendaftarkan tabel `Nota` dengan `ds.siapkan_tabel()` (id, Tanggal, Nama_Pelanggan, Nomor_Telepon, Jenis_Paket_Layanan, Berat_Pakaian, Sprei_Kecil, Sprei_Besar, Total_Biaya, Dibayar, Status_Pembayaran), menyiapkan data contoh, dan menguji penyimpanan ke `data/Nota.csv`. | M. Zacky Alfattah / 2600016015 | 10 Jam |
+| **MOD-04** | **Pencarian & Update Status (`cari_transaksi()`)** | Mencari transaksi berdasarkan nama atau no. HP, menampilkan detail, memvalidasi nominal pembayaran sisa tagihan, & mengubah status menjadi `Lunas`. | Deva Nayla Maisya / 2600016039 | 8 Jam |
+| **MOD-05** | **Rekapitulasi Periode (`rekapitulasi()`)** | Memfilter data tabel `Nota` per bulan (`YYYY-MM`) atau per minggu (4 minggu: tanggal 1–7, 8–14, 15–21, 22–akhir bulan), lalu menghitung jumlah transaksi, total pendapatan, serta total lunas & belum lunas. | Mutia Fatmawati / 2600016049 | 8 Jam |
 
 ---
 
@@ -35,10 +37,10 @@ Petunjuk: Pecah spesifikasi D2 (*IPO & Flowchart*) menjadi 3–5 modul program C
 
 | Tahapan Sprint | Target Deliverable / Fitur | Tanggal Target Selesai | Kriteria Selesai (*Definition of Done*) |
 | :--- | :--- | :---: | :--- |
-| **Sprint 1 (M9)** | Skeleton Modul Main (`MOD-01`) & Inisialisasi CSV (`MOD-03`) | 25/12/2026 | Menu CLI 1–4 terbuka dan file `transaksi.csv` terbuat/terbaca tanpa eror. |
-| **Sprint 2 (M10)** | Modul Catat Transaksi & Kalkulasi Otomatis (`MOD-02`) | 25/12/2026 | Input transaksi berjalan, kalkulasi tarif akurat 100%, nota tampil, dan data tersimpan ke `transaksi.csv`. |
-| **Sprint 3 (M11)** | Modul Pencarian/Update Status (`MOD-04`), Error Handling, & Critique II | 01/01/2027 | Pencarian nama/no. HP dan pelunasan berjalan, bebas crash saat input salah, lulus uji sejawat. |
-| **Sprint 4 (M12)** | Modul Rekapitulasi (`MOD-05`), Validasi UAT Mitra, & D3 Final | 02/01/2027 | Rekap bulanan/mingguan tampil akurat, UAT disetujui pemilik Rizky Laundry, dan D3 selesai. |
+| **Sprint 1 (M9)** | Menu Utama (`MOD-01`) & Tabel `Nota` (`MOD-03`) | 25/12/2026 | Menu 1–3 dan 0 terbuka, serta `data/Nota.csv` terbuat/terbaca tanpa eror. |
+| **Sprint 2 (M10)** | Fitur Catat Transaksi & Kalkulasi Otomatis (`MOD-02`) | 25/12/2026 | Input transaksi berjalan, kalkulasi tarif akurat 100%, nota tampil, dan data tersimpan ke `data/Nota.csv`. |
+| **Sprint 3 (M11)** | Fitur Pencarian/Update Status (`MOD-04`), Error Handling, & Critique II | 01/01/2027 | Pencarian nama/no. HP dan pelunasan berjalan, bebas crash saat input salah, lulus uji sejawat. |
+| **Sprint 4 (M12)** | Fitur Rekapitulasi (`MOD-05`), Validasi UAT Mitra, & D3 Final | 02/01/2027 | Rekap bulanan/mingguan tampil akurat, UAT disetujui pemilik Rizky Laundry, dan D3 selesai. |
 
 ---
 
