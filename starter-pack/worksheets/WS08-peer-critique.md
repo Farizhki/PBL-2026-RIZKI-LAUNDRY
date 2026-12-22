@@ -55,7 +55,7 @@ Saring umpan balik di atas menggunakan 3 Dimensi Kelayakan O'Brien (Operasional,
 
 | ID Masukan | Catatan Umpan Balik Diterima | Status (Diterima / Ditolak) | Alasan Pertimbangan Kelayakan (O'Brien) | Rencana Tindak Lanjut Revisi |
 | :---: | :--- | :---: | :--- | :--- |
-| **CR-01** | Pada fitur pencarian transaksi berdasarkan nama pelanggan (`Proses_Menu_2`), tambahkan mekanisme untuk memilih nota yang tepat jika terdapat nama sama atau beberapa pesanan aktif. | **DITOLAK** | **Teknis & Operasional**: Diterima sebagai insight tim untuk pengembangan sistem ke depan, namun diputuskan ditolak untuk revisi desain saat ini karena keterbatasan waktu pengerjaan PBL serta proses perbaikan alur pencarian ganda yang cukup kompleks. | Mempertahankan rancangan alur pencarian transaksi saat ini pada WS07 dan D2 tanpa perubahan tambahan. |
+| **CR-01** | Pada fitur pencarian transaksi berdasarkan nama pelanggan (`Proses_Menu_2`), tambahkan mekanisme untuk memilih nota yang tepat jika terdapat nama sama atau beberapa pesanan aktif. | **DITERIMA** | **Teknis & Operasional**: Layak diterapkan karena kasus nama pelanggan kembar maupun pesanan ganda kerap terjadi dalam operasional laundry. Secara teknis, fitur ini dapat diimplementasikan secara langsung dengan memanfaatkan ID transaksi unik otomatis dan tampilan tabel daftar hasil, serta tidak menambah biaya maupun waktu pengerjaan secara signifikan. | Memperbarui alur pencarian transaksi pada rancangan sistem serta menerapkan tampilan tabel hasil pencarian, pemilihan ID transaksi, dan validasinya pada fitur pencarian.
 
 ---
 
