@@ -1,50 +1,45 @@
 ============================================================
-MENU 2: CARI & UPDATE STATUS
+MENU 2: CARI & UPDATE STATUS   (x = kembali ke menu)
 ============================================================
-PROCEDURE Menu2_CariTransaksi
+PROCEDURE Menu2_CariUpdate
     REPEAT
-        INPUT bulan            // format YYYY-MM
-        WHILE format bulan salah DO
-            PRINT "Format bulan salah"
-            INPUT bulan
-        END WHILE
- 
-        INPUT kata_kunci       // nama atau nomor telepon
-        hasil <- cari kata_kunci pada bulan tersebut
- 
-        IF hasil kosong THEN
-            PRINT "Transaksi tidak ditemukan"
-        ELSE
-            PRINT tabel hasil
-            INPUT id           // 0 = tidak update
- 
-            IF id != 0 THEN
-                IF id tidak ada di hasil THEN
-                    PRINT "ID tidak ada di hasil pencarian"
-                ELSE
-                    PRINT detail transaksi
-                    IF status = "Lunas" THEN
-                        PRINT "Transaksi ini sudah lunas"
-                    ELSE
-                        PRINT sisa
-                        INPUT nominal      // 0 = batal
-                        IF nominal != 0 THEN
-                            IF nominal >= sisa THEN
-                                dibayar <- total
-                                status <- "Lunas"
-                                SIMPAN ke Nota.csv
-                                PRINT "Lunas" dan kembalian
-                            ELSE
-                                PRINT "Uang kurang. Status tidak diubah"
-                            END IF
-                        END IF
-                    END IF
-                END IF
-            END IF
-        END IF
- 
+        CALL CariDanUpdate
         INPUT keluar           // y/n
     UNTIL keluar = "y"
-    RETURN
 END PROCEDURE
- 
+
+PROCEDURE CariDanUpdate
+    REPEAT
+        REPEAT
+            INPUT bulan        // YYYY-MM
+        UNTIL format bulan benar
+        INPUT kata_kunci       // nama atau nomor telepon
+        hasil <- cari kata_kunci pada bulan tersebut
+        IF hasil kosong THEN PRINT "Transaksi tidak ditemukan"
+    UNTIL hasil tidak kosong
+
+    PRINT tabel hasil
+    REPEAT
+        INPUT id               // angka >= 1
+        IF id tidak ada di hasil THEN PRINT "ID tidak ada di hasil pencarian"
+    UNTIL id ada di hasil
+
+    PRINT detail transaksi
+    IF status = "Lunas" THEN
+        PRINT "Transaksi ini sudah lunas"
+        RETURN
+    END IF
+
+    sisa <- total - dibayar
+    PRINT sisa
+    REPEAT
+        INPUT nominal
+        IF nominal < sisa THEN PRINT "Uang kurang"
+    UNTIL nominal >= sisa
+
+    dibayar <- total
+    status <- "Lunas"
+    SIMPAN perubahan ke Nota.csv
+    PRINT "Status menjadi Lunas"
+    PRINT nominal - sisa       // kembalian
+END PROCEDURE
